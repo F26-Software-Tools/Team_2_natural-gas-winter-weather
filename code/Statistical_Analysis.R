@@ -42,7 +42,8 @@ diff_means_table <- data.frame(
   ),
   CI95_Lower_MMcf = round(-t_res$conf.int[2], 0),
   CI95_Upper_MMcf = round(-t_res$conf.int[1], 0),
-  t_value = round(as.numeric(t_res$statistic), 2),
+  # t.test uses El Niño minus La Niña. Match the reported reverse comparison.
+  t_value = round(-as.numeric(t_res$statistic), 2),
   p_value = round(t_res$p.value, 3)
 )
 
