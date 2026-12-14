@@ -1,6 +1,6 @@
 # Open Group Project ADEC7900.Rproj from the repository root first.
 # Run once if needed:
-install.packages(c("readxl", "dplyr","readr"))
+# install.packages(c("readxl", "dplyr", "readr"))
 
 library(readxl)
 library(dplyr)
@@ -45,7 +45,7 @@ stopifnot(
   !anyNA(combined$Gas_usage_MMcf)
 )
 
-View(combined)
+if (interactive()) View(combined)
 
 # Export a CSV that opens in Excel
 readr::write_excel_csv(

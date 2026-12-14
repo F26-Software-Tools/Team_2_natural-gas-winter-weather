@@ -2,45 +2,40 @@
 
 **Course:** ADEC7900 Software Tools  
 **Team:** Team 2  
-**Project:** Checkpoint 2  
-**Branch:** `Team_2Checkpoint_2.0`
+**Members:** Anh Bui, Garrett Barnachez, Yiting Pei
+
+**Project:** Final Report
+
+**Branch:** main, with the final working version retained on Team_2Final
 
 ## Introduction
 
-Our project explores how natural gas consumption relates to winter weather, including El Niño, La Niña, and heating degree days (HDD).
+Massachusetts energy companies must anticipate winter natural gas demand to manage supply, control procurement costs, and maintain reliable service for households. Uncertainty in winter weather makes this decision challenging.
 
-Our research question is: **How does residential natural gas consumption differ between El Niño and La Niña winters, and how is it related to heating degree days?**
+This project examines January residential natural gas consumption in Massachusetts from 2015 to 2025.
 
-Our decision makers are energy companies planning January residential gas demand in Massachusetts. We examine January observations from 2015 through 2025, giving us 11 observations.
+**Research question:** How does residential natural gas consumption differ between El Niño and La Niña winters, and how is it related to heating degree days (HDD)?
 
-For Checkpoint 2, we added NOAA weather analysis, ENSO group statistics, regression models, and two model-comparison charts. Our additional analysis question is: **Does ENSO add explanatory value beyond heating degree days alone?**
+**Excursion question:** Does ENSO provide additional explanatory and predictive value beyond HDD alone?
 
-
-## Progress on the Eight Major Tasks
-
-| Major task | Progress through Checkpoint 2 |
-| --- | --- |
-| 1. Research topic | Defined the research question and energy-company decision maker. Added an excursion examining whether ENSO adds explanatory value beyond HDD. |
-| 2. GitHub collaboration | Shared work on Team_2Checkpoint_2.0. All three members have contributed their own commits. |
-| 3. Combining data sources | Merged EIA residential gas consumption with NOAA weather data by year. The dataset contains 11 January observations from Massachusetts. |
-| 4. Data visualization | Retained three initial charts, added a temperature chart, and added two charts comparing regression estimates and fitted values. |
-| 5. Summary statistics and models | Calculated weather summaries and ENSO group KPIs. Compared ENSO-only, HDD-only, and combined models using R², adjusted R², in-sample RMSE, and a partial F test. |
-| 6. Project checkpoints | Completed the Checkpoint 1 draft and developed the Checkpoint 2 analysis on the required branch. |
-| 7. Video presentation | Prepared a five-minute presentation outline. Recording remains for the final project. |
-| 8. Final Markdown report | Defined the five required report sections. We are integrating the current findings, limitations, and preliminary recommendation into the report draft. |
-
-The video outline and final report structure document preparation for the later project deliverables.
+Understanding these relationships can help energy companies improve demand planning, manage supply risks, and maintain reliable service for local communities.
 
 ## Data Summary
+
+We selected two complementary datasets to examine the relationship between winter weather and natural gas demand. The U.S. Energy Information Administration (EIA) provides residential natural gas consumption data [1], while the National Oceanic and Atmospheric Administration (NOAA) provides weather and climate information [2], [3].
+
+Combining these datasets allows us to examine how local heating needs and ENSO phases relate to natural gas consumption. Our dataset contains 11 January observations from Massachusetts between 2015 and 2025. Given the small sample size, we focus on descriptive statistics and simple regression models to avoid unnecessary model complexity.
+
+**Table 1. Data sources and coverage.**
 
 | Source | Information used | Included file |
 | --- | --- | --- |
 | U.S. Energy Information Administration (EIA) | Massachusetts residential natural gas consumption, measured in million cubic feet (MMcf). | [Natural Gas EIA Data.xlsx](data/Natural%20Gas%20EIA%20Data.xlsx) |
 | NOAA weather workbook | January average temperature, January HDD with a 65°F base, DJF RONI, and ENSO phase labels. | [NOAA_Massachusetts_January_2015_2025.xlsx](data/NOAA_Massachusetts_January_2015_2025.xlsx) |
 
-The gas consumption values match the January 2015–2025 values in the [EIA Massachusetts residential consumption series](https://www.eia.gov/dnav/ng/hist/n3010ma2m.htm).
+The analysis uses the EIA values preserved in the included workbook. A December 13, 2026 source check found that the current [EIA Massachusetts residential consumption series](https://www.eia.gov/dnav/ng/hist/n3010ma2m.htm) [1] lists January 2025 as **25,536 MMcf**, while our workbook contains **25,732 MMcf**. The other ten January values match. All tables, models, and charts in this report use the included workbook snapshot, so the results remain reproducible. They should not be described as estimates using the latest EIA release.
 
-The merged dataset contains one row for each January from 2015 through 2025. ENSO labels come from the supplied NOAA workbook and are preserved during the merge.
+The merged dataset contains one row for each January from 2015 through 2025. ENSO labels come from the supplied NOAA workbook and are preserved during the merge. Its 11 DJF RONI values match the current NOAA ERSSTv6 table [3] checked on December 13, 2026.
 
 ### Combining and Checking the Data
 
@@ -57,6 +52,8 @@ The merged CSV has **11 observations, no duplicate years, and no missing values 
 
 ## Summary Statistics
 
+**Table 2. Descriptive statistics.**
+
 | Measure | Result |
 | --- | ---: |
 | January observations | 11 |
@@ -65,6 +62,8 @@ The merged CSV has **11 observations, no duplicate years, and no missing values 
 | Highest January residential gas consumption (MMcf), 2022 | 26,339 |
 | Average January HDD, base 65°F | 1,114.45 |
 | Correlation between January HDD and gas consumption | 0.915 |
+
+**Table 3. Summary statistics by ENSO phase.**
 
 | ENSO phase | Number of years | Average gas consumption (MMcf) | Average January HDD |
 | --- | ---: | ---: | ---: |
@@ -82,11 +81,15 @@ The [visualization script](code/Initial_Visualizations.R) creates the following 
 
 ![January gas use in Massachusetts, 2015–2025](images/01_january_gas_by_year.png)
 
+**Figure 1. January residential gas consumption in Massachusetts.**
+
 January residential gas consumption varies across years. The highest value is 26,339 MMcf in 2022, and the lowest is 18,905 MMcf in 2023.
 
 ### 2. January Heating Needs and Gas Use
 
 ![January HDD and residential gas use](images/02_january_hdd_and_gas.png)
+
+**Figure 2. Relationship between heating degree days and gas consumption.**
 
 Higher HDD values generally go with higher gas consumption. The correlation is approximately 0.915. This shows a strong positive association within this sample. It does not establish causation.
 
@@ -94,41 +97,29 @@ Higher HDD values generally go with higher gas consumption. The correlation is a
 
 ![January residential gas use by ENSO phase](images/03_january_gas_by_enso.png)
 
+**Figure 3. Residential gas consumption by ENSO phase.**
+
 Average gas consumption is similar for El Niño and La Niña years, and the individual observations overlap. This sample does not show a clear separation between these two groups. Only one Neutral year is available.
 
 
-### 4. NOAA Weather Analysis — Checkpoint 2
+### 4. NOAA Weather Analysis
 
-For Checkpoint 2, we added a new analysis of January weather and residential natural gas consumption in Massachusetts from 2015 to 2025. The dataset includes 11 January observations.
+Residential natural gas use in Massachusetts was generally higher in colder Januaries (Figure 4, r = −0.917). January temperatures averaged 27.9°F and ranged from 21.8°F to 35.3°F. Heating degree days (HDD) averaged 1,114.5 and were also positively associated with gas use (r = 0.915).
 
-**Weather Data Summary**
+![Scatter plot showing higher residential natural gas use in colder Massachusetts Januaries](images/04_january_temperature_vs_gas.png)
 
-The average January temperature was 27.9°F, ranging from 21.8°F to 35.3°F. The average January heating degree days (HDD) was approximately 1,114.5.
+**Figure 4. January average temperature and residential natural gas use in Massachusetts, 2015–2025.** Each dot represents one January. The line shows the fitted linear trend. Gas use is measured in million cubic feet (MMcf).
 
-**Temperature and Natural Gas Consumption**
+For January supply planning, Massachusetts utilities can use local temperature or HDD forecasts to flag colder scenarios and check whether planned purchases and available storage could cover higher residential demand. Figure 4 describes an association across 11 historical observations. Setting purchase volumes would require a demand model tested on a longer history using forecast weather.
 
-We found a strong negative correlation between January average temperature and residential natural gas consumption (r = -0.917). This suggests that colder January temperatures were generally associated with higher gas consumption.
-
-HDD and gas consumption showed a strong positive correlation (r = 0.915). Higher HDD values were generally associated with higher gas consumption.
-
-**New Visualization**
-
-![January Temperature and Residential Gas Use](images/04_january_temperature_vs_gas.png)
-
-The scatter plot shows that gas consumption generally decreases as January temperature increases.
-
-**Limitations**
-
-The analysis only includes 11 January observations from Massachusetts. These relationships are descriptive and do not prove causation.
-
-**Supporting Files**
+**NOAA Supporting Files**
 
 - [NOAA Analysis R Script](code/NOAA_Checkpoint2_Analysis.R)
 - [NOAA Weather Summary](outputs/noaa_weather_summary.csv)
 - [NOAA ENSO Summary](outputs/noaa_weather_by_enso.csv)
 - [NOAA Data Documentation](NOAA_Checkpoint2_Data_Documentation.md)
 
-### 5. EIA Regression Analysis — Checkpoint 2
+### 5. EIA Regression Analysis
 
 Garrett's analysis compares two regression models:
 
@@ -137,15 +128,32 @@ Garrett's analysis compares two regression models:
 
 El Niño is the reference category. Both models use the same 11 observations.
 
+#### Two-Sample Difference-of-Means Test (La Niña vs. El Niño)
+
+Before controlling for local temperatures, a Welch two-sample t-test was conducted to test whether average January residential gas consumption differs directly between La Niña and El Niño winters (excluding the single Neutral year).
+
+**Table 4. Difference of means test of January residential gas use (La Niña vs. El Niño).**
+
+| Comparison | La Niña Mean (MMcf) | El Niño Mean (MMcf) | Difference (MMcf) | 95% confidence interval (MMcf) | t-value | p-value |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| La Niña vs. El Niño | 23,106 | 23,007 | 99 | −4,950 to 5,147 | 0.05 | 0.964 |
+
+January gas demand during La Niña years averaged **23,106 MMcf**, which exceeds the **23,007 MMcf** average for El Niño years by **99 MMcf** (less than 0.5%). The p-value is **0.964**, and the 95% confidence interval runs from **−4,950 to 5,147 MMcf**. This difference is not statistically significant. ENSO phase alone does not clearly separate January gas demand in this sample.
+
+
+**Table 5. Regression results.**
+
 | Model | Term | Estimate (MMcf) | 95% confidence interval | p-value |
-| --- | --- | ---: | --- | ---: |
-| ENSO only | La Niña relative to El Niño | 98.58 | −4,781.44 to 4,978.60 | 0.964 |
-| ENSO only | Neutral relative to El Niño | −2,617.25 | −11,069.69 to 5,835.19 | 0.496 |
-| ENSO + HDD | HDD, per additional degree-day | 23.70 | 15.26 to 32.14 | <0.001 |
-| ENSO + HDD | La Niña relative to El Niño | 1,175.00 | −841.44 to 3,191.43 | 0.211 |
-| ENSO + HDD | Neutral relative to El Niño | 1,299.31 | −2,402.27 to 5,000.90 | 0.434 |
+| --- | --- | ---: | ---: | ---: |
+| ENSO only | La Niña relative to El Niño | 99 | −4,781 to 4,979 | 0.964 |
+| ENSO only | Neutral relative to El Niño | −2,617 | −11,070 to 5,835 | 0.496 |
+| ENSO + HDD | HDD, per additional degree-day | 24 | 15 to 32 | <0.001 |
+| ENSO + HDD | La Niña relative to El Niño | 1,175 | −841 to 3,191 | 0.211 |
+| ENSO + HDD | Neutral relative to El Niño | 1,299 | −2,402 to 5,001 | 0.434 |
 
 ![ENSO estimates before and after HDD adjustment](images/05_enso_model_comparison.png)
+
+**Figure 5. ENSO regression estimates before and after HDD adjustment.**
 
 The estimated La Niña–El Niño difference rises from approximately 99 MMcf to 1,175 MMcf after accounting for HDD. However, both confidence intervals include zero. This sample does not establish a clear difference between these phases.
 
@@ -159,6 +167,8 @@ Our additional question is: **Does including ENSO improve the explanation of Jan
 
 Anh added an HDD-only model and compared all three models.
 
+**Table 6. Model performance comparison.**
+
 | Model | Parameters, including intercept | R² | Adjusted R² | In-sample RMSE (MMcf) |
 | --- | ---: | ---: | ---: | ---: |
 | ENSO only | 3 | 0.0706 | −0.1617 | 2,795.86 |
@@ -166,6 +176,8 @@ Anh added an HDD-only model and compared all three models.
 | ENSO + HDD | 4 | 0.8727 | 0.8182 | 1,034.65 |
 
 ![Observed and fitted gas consumption across three models](images/06_observed_vs_fitted.png)
+
+**Figure 6. Observed and fitted gas consumption across three models.**
 
 HDD alone explains approximately 83.6% of the variation in gas consumption within this sample. Adding ENSO increases R² to approximately 87.3%, but adjusted R² barely changes. The extra model parameters account for much of the apparent improvement.
 
@@ -182,6 +194,20 @@ Supporting files:
 - [Partial F test](outputs/hdd_enso_comparison.csv)
 - [Observed and fitted values](outputs/model_fitted_values.csv)
 
+### Model Validation and Robustness
+
+To evaluate performance on unseen observations, we applied leave-one-year-out cross-validation. We excluded the single Neutral year to ensure a fair comparison across all three models.
+
+![Model validation](images/07_model_validation.png)
+
+**Figure 7. Cross-validation prediction errors by model.**
+
+The HDD-only model achieved the lowest RMSE of 1,547 MMcf, while the combined model achieved the lowest MAE of 1,097 MMcf. Adding ENSO did not consistently improve prediction performance.
+
+We also tested whether individual years influenced the HDD regression. The estimated HDD coefficient remained positive, ranging from 21.66 to 25.07 MMcf per additional heating degree-day when excluding one year at a time.
+
+For energy companies, these findings suggest that local heating conditions provide more useful information than ENSO phase alone. However, the small sample and use of observed rather than forecast HDD limit the results' application to future demand planning.
+
 ### Using R: Advantages and Challenges
 
 R allowed us to merge datasets, calculate statistics, fit regression models, and export charts through scripts that teammates can rerun.
@@ -195,40 +221,49 @@ Challenges included coordinating file paths, keeping the ENSO reference category
 - ENSO groups have different sizes, with only one Neutral observation.
 - The analysis describes historical patterns and associations. It is not a demand forecast.
 - The NOAA weather values and ENSO classifications are taken from the supplied workbook.
+- The included EIA snapshot differs from the current online value for January 2025. Updating the snapshot would require rerunning all analysis and refreshing the report.
 
 ## Conclusion
 
-We merged EIA residential natural gas consumption with NOAA weather data for Massachusetts January observations from 2015 through 2025.
+We combined EIA and NOAA data to examine the relationship between winter weather and residential natural gas consumption in Massachusetts from 2015 to 2025.
 
-Higher HDD and lower temperatures were strongly associated with greater gas consumption. Average consumption was similar across El Niño and La Niña years. After accounting for HDD, the estimated ENSO differences remained uncertain.
+Our analysis found that HDD alone explains 83.6% of historical January gas consumption variation. We found no statistically significant difference between El Niño and La Niña after controlling for HDD.
 
-Our excursion found that HDD alone provided most of the models' explanatory power. Adding ENSO barely changed adjusted R², and the partial F test did not establish a clear improvement.
+Cross-validation showed that adding ENSO does not consistently improve prediction accuracy. Sensitivity analysis also confirmed that the positive relationship between HDD and gas consumption remains stable when excluding individual years.
 
-These findings cover only 11 January observations, including one Neutral year. They do not establish causation or forecast accuracy. Future work should verify the ENSO classifications, expand the sample, examine model diagnostics, and evaluate performance on observations not used for fitting.
+However, our dataset contains only 11 January observations, including one Neutral year. These findings describe historical associations rather than causal effects or real-time forecasting performance.
 
-## Policy Recommendation (Preliminary)
+Future research should expand the dataset, include additional demand factors, and evaluate prediction accuracy using forecast weather data.
 
-Our decision maker is a Massachusetts energy company deciding how to use weather information in January supply planning.
+## Policy Recommendation
 
-We recommend prioritizing local HDD when developing and validating a January demand model. ENSO should remain an additional factor to test with a larger dataset. The current results do not justify changing supply commitments based on ENSO phase alone.
+Massachusetts energy companies face the challenge of determining how much natural gas to secure for January demand.
 
-The intended first-order effect is to make demand planning more responsive to local heating conditions. A possible second-order benefit is fewer supply mismatches, which could support service reliability for households.
+We recommend prioritizing HDD over ENSO phase when developing demand planning models. Our regression and cross-validation results show that HDD provides stronger and more consistent information about gas consumption.
 
-The benefit is a planning approach supported by the strongest association in our sample. Risks include uncertain weather, omitted demand drivers, and the small dataset. Overestimating demand could create unnecessary supply costs, while underestimating it could leave insufficient supply. The company should validate a broader model before using it to determine purchase quantities.
+**First-order effect:** Better alignment between planned gas supply and expected heating demand.
+
+**Second-order effect:** Potential improvements in service reliability and reduced unnecessary procurement costs.
+
+**Benefits:** A simpler, more interpretable, and evidence-based planning model.
+
+**Risks:** Limited historical observations, uncertain weather forecasts, and other factors affecting gas demand.
+
+Before implementing this approach, energy companies should validate the model using a larger dataset and forecast weather conditions.
 
 ## Team Contributions
 
-| Team member | Contributions through Checkpoint 2 |
+| Team member | Contributions |
 | --- | --- |
-| Garrett Barnachez | Collected EIA data, prepared the merged dataset and merge script, calculated ENSO group KPIs, fitted the two main regression models, and added EIA documentation. |
-| Yiting Pei | Supplied NOAA weather data, calculated weather summaries and ENSO comparisons, created the temperature–gas chart, and added NOAA documentation and findings to the README. |
-| Anh Bui | Set up and organized GitHub, created the initial visualizations, fixed the regression-results export, added confidence intervals and two model-comparison charts, completed the HDD-only excursion, and integrated the checkpoint report. |
+| Garrett Barnachez | Collected EIA data, prepared the merged dataset and merge script, calculated ENSO group KPIs, performed the La Niña vs. El Niño difference of means test, fitted the two main regression models, updated visualization formatting, and added EIA documentation and statistical findings. |
+| Yiting Pei | Supplied and documented the NOAA weather data, calculated weather summaries and ENSO comparisons, and created and refined Figure 4. Interpreted the temperature and HDD findings for January natural gas supply planning. |
+| Anh Bui | Organized GitHub, created initial visualizations, developed the excursion analysis, performed model cross-validation and regression diagnostics, improved analytical storytelling, and integrated the final report. |
 
 ## GitHub Collaboration
 
 ### Progress
 
-- All three members have contributed their own commits to `Team_2Checkpoint_2.0`.
+- All three members contributed their own commits to the checkpoint branches and `Team_2Final`.
 - Garrett and Yiting uploaded their analysis and documentation before Anh integrated the findings.
 - We coordinated responsibilities through our group conversation to reduce overlapping work.
 - We used separate scripts for weather analysis, regression analysis, and visualization.
@@ -246,20 +281,20 @@ Before submission, we will review the integrated report, check that the chart im
 
 | Location | Contents |
 | --- | --- |
-| Main folder | README.md, the RStudio project, and EIA/NOAA documentation. |
+| Main folder | README.md, its final HTML export, the RStudio project, EIA/NOAA documentation, and archived Checkpoint 2 report files. |
 | `code` | Scripts for merging, weather analysis, regression analysis, and visualization. |
 | `data` | Original EIA and NOAA workbooks, the merged CSV, ENSO KPIs, and regression results. |
-| `images` | Six chart PNG files. |
+| `images` | Seven chart PNG files. |
 | `outputs` | Weather summaries, model-fit comparisons, the partial F test, and fitted values. |
 
 ## How to Run the Analysis
 
-1. Clone or download the repository and select `Team_2Checkpoint_2.0`.
+1. Clone or download the repository and select `main`. The final working branch is `Team_2Final`.
 2. Open `Group Project ADEC7900.Rproj` from the repository's main folder in RStudio.
 3. Install these packages once if needed:
 
 ```r
-install.packages(c("readxl", "readr", "dplyr", "ggplot2"))
+install.packages(c("readxl", "readr", "dplyr", "ggplot2", "scales"))
 ```
 
 4. Run the scripts in this order from the repository root:
@@ -270,6 +305,7 @@ source("code/Initial_Visualizations.R")
 source("code/NOAA_Checkpoint2_Analysis.R")
 source("code/Statistical_Analysis.R")
 source("code/Checkpoint2_Visualizations.R")
+source("code/Final_Model_Validation.R")
 ```
 
 The merge script recreates the combined CSV from the two workbooks. The remaining scripts recreate the charts, summary tables, regression results, and model comparisons.
@@ -290,9 +326,21 @@ gas_compare %>%
 
 All inputs needed to rerun the current analysis are included in the repository. Charts save to `images`. Statistical results save to `data` and `outputs`.
 
+### HTML Report
+
+`README.md` is the final Markdown report. [README.html](README.html) is its final HTML export, with all seven charts embedded. After editing the README or regenerating the charts, refresh the HTML from the repository root with Pandoc:
+
+```bash
+pandoc README.md --from=gfm --standalone --embed-resources --toc --metadata pagetitle="Natural Gas Consumption and Winter Weather" --output=README.html
+```
+
+`Checkpoint2_Report.Rmd` and `Checkpoint2_Report.html` are the archived November 23 checkpoint files. To reproduce that historical report, use the `Team_2Checkpoint_2.0` branch. Use `README.md` and `README.html` for the final submission.
+
 ## Video Presentation Outline
 
-The five-minute presentation is structured as follows:
+The final recording must run **5–7 minutes**, and all three members must speak. The outline below targets five minutes. State the presentation format, decision maker, topic, and decision explicitly. Commit the recording to `main` and submit the `main` URL to the separate Canvas recording assignment by December 21, 2026.
+
+The presentation is structured as follows:
 
 - **Minute 1:** Business context, decision maker, and research question.
 - **Minute 2:** Data sources, January coverage, and merging method.
@@ -308,3 +356,17 @@ The final report follows the required sections:
 3. **Data Analytics:** Visualizations, comparisons, and supporting analysis.
 4. **Conclusion:** Findings, limitations, and future work.
 5. **Policy Recommendation:** A recommendation supported by the completed analysis, including benefits and risks.
+
+## References
+
+[1] U.S. Energy Information Administration, “Massachusetts Natural Gas Residential Consumption (Million Cubic Feet).” [Online]. Available: https://www.eia.gov/dnav/ng/hist/n3010ma2m.htm. Accessed: Dec. 13, 2026. Analysis values use the workbook snapshot described in Data Summary.
+
+[2] NOAA National Centers for Environmental Information, “Climate at a Glance: Statewide Time Series.” [Online]. Available: https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/time-series. Source for the temperature and HDD exports documented in the included NOAA workbook.
+
+[3] NOAA Climate Prediction Center, “Relative Oceanic Niño Index (RONI): Historical El Niño / La Niña episodes (1950–Present), ERSSTv6.” [Online]. Available: https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/. Accessed: Dec. 13, 2026.
+
+[4] OpenAI, “ChatGPT,” editorial and reproducibility review, Dec. 13, 2026. [Online]. Available: https://chatgpt.com/.
+
+### Assistance Used in the Final Review
+
+ChatGPT [4] assisted with checking the assignment requirements, debugging existing scripts, formatting references, and regenerating the HTML export. The review checked the calculations against the included data and retained the team's dataset snapshot.
