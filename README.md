@@ -364,9 +364,3 @@ The final report follows the required sections:
 [2] NOAA National Centers for Environmental Information, “Climate at a Glance: Statewide Time Series.” [Online]. Available: https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/time-series. Source for the temperature and HDD exports documented in the included NOAA workbook.
 
 [3] NOAA Climate Prediction Center, “Relative Oceanic Niño Index (RONI): Historical El Niño / La Niña episodes (1950–Present), ERSSTv6.” [Online]. Available: https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/. Accessed: Dec. 13, 2026.
-
-[4] OpenAI, “ChatGPT,” editorial and reproducibility review, Dec. 13, 2026. [Online]. Available: https://chatgpt.com/.
-
-### Assistance Used in the Final Review
-
-ChatGPT [4] assisted with checking the assignment requirements, debugging existing scripts, formatting references, and regenerating the HTML export. The review checked the calculations against the included data and retained the team's dataset snapshot.
