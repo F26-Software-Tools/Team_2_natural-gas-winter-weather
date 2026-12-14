@@ -3,8 +3,10 @@
 **Course:** ADEC7900 Software Tools  
 **Team:** Team 2  
 **Members:** Anh Bui, Garrett Barnachez, Yiting Pei
+
 **Project:** Final Report
-**Branch:** Team_2Final
+
+**Branch:** main, with the final working version retained on Team_2Final
 
 ## Introduction
 
@@ -20,7 +22,7 @@ Understanding these relationships can help energy companies improve demand plann
 
 ## Data Summary
 
-We selected two complementary datasets to examine the relationship between winter weather and natural gas demand. The U.S. Energy Information Administration (EIA) provides residential natural gas consumption data, while the National Oceanic and Atmospheric Administration (NOAA) provides weather and climate information.
+We selected two complementary datasets to examine the relationship between winter weather and natural gas demand. The U.S. Energy Information Administration (EIA) provides residential natural gas consumption data [1], while the National Oceanic and Atmospheric Administration (NOAA) provides weather and climate information [2], [3].
 
 Combining these datasets allows us to examine how local heating needs and ENSO phases relate to natural gas consumption. Our dataset contains 11 January observations from Massachusetts between 2015 and 2025. Given the small sample size, we focus on descriptive statistics and simple regression models to avoid unnecessary model complexity.
 
@@ -31,9 +33,9 @@ Combining these datasets allows us to examine how local heating needs and ENSO p
 | U.S. Energy Information Administration (EIA) | Massachusetts residential natural gas consumption, measured in million cubic feet (MMcf). | [Natural Gas EIA Data.xlsx](data/Natural%20Gas%20EIA%20Data.xlsx) |
 | NOAA weather workbook | January average temperature, January HDD with a 65°F base, DJF RONI, and ENSO phase labels. | [NOAA_Massachusetts_January_2015_2025.xlsx](data/NOAA_Massachusetts_January_2015_2025.xlsx) |
 
-The gas consumption values match the January 2015–2025 values in the [EIA Massachusetts residential consumption series](https://www.eia.gov/dnav/ng/hist/n3010ma2m.htm).
+The analysis uses the EIA values preserved in the included workbook. A December 13, 2026 source check found that the current [EIA Massachusetts residential consumption series](https://www.eia.gov/dnav/ng/hist/n3010ma2m.htm) [1] lists January 2025 as **25,536 MMcf**, while our workbook contains **25,732 MMcf**. The other ten January values match. All tables, models, and charts in this report use the included workbook snapshot, so the results remain reproducible. They should not be described as estimates using the latest EIA release.
 
-The merged dataset contains one row for each January from 2015 through 2025. ENSO labels come from the supplied NOAA workbook and are preserved during the merge.
+The merged dataset contains one row for each January from 2015 through 2025. ENSO labels come from the supplied NOAA workbook and are preserved during the merge. Its 11 DJF RONI values match the current NOAA ERSSTv6 table [3] checked on December 13, 2026.
 
 ### Combining and Checking the Data
 
@@ -117,7 +119,7 @@ For January supply planning, Massachusetts utilities can use local temperature o
 - [NOAA ENSO Summary](outputs/noaa_weather_by_enso.csv)
 - [NOAA Data Documentation](NOAA_Checkpoint2_Data_Documentation.md)
 
-### 5. EIA Regression Analysis — Checkpoint 2
+### 5. EIA Regression Analysis
 
 Garrett's analysis compares two regression models:
 
@@ -136,7 +138,7 @@ Before controlling for local temperatures, a Welch two-sample t-test was conduct
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | La Niña vs. El Niño | 23,106 | 23,007 | 99 | −4,950 to 5,147 | 0.05 | 0.964 |
 
-January gas demand during La Niña years averaged **23,106 MMcf** which exceeds the **23,007 MMcf** average of El Niño year by **99 MMcf** (less than 0.5%). With a p-value of **0.964** and a 95% confidence interval that spans from **-4,950 MMcf to 5,147 MMcf.**This difference is not statistically significant which shows that ENSO phase alone does not clearly separate January gas demand without accounting for heating degree days (HDD).
+January gas demand during La Niña years averaged **23,106 MMcf**, which exceeds the **23,007 MMcf** average for El Niño years by **99 MMcf** (less than 0.5%). The p-value is **0.964**, and the 95% confidence interval runs from **−4,950 to 5,147 MMcf**. This difference is not statistically significant. ENSO phase alone does not clearly separate January gas demand in this sample.
 
 
 **Table 5. Regression results.**
@@ -219,6 +221,7 @@ Challenges included coordinating file paths, keeping the ENSO reference category
 - ENSO groups have different sizes, with only one Neutral observation.
 - The analysis describes historical patterns and associations. It is not a demand forecast.
 - The NOAA weather values and ENSO classifications are taken from the supplied workbook.
+- The included EIA snapshot differs from the current online value for January 2025. Updating the snapshot would require rerunning all analysis and refreshing the report.
 
 ## Conclusion
 
@@ -252,7 +255,7 @@ Before implementing this approach, energy companies should validate the model us
 
 | Team member | Contributions |
 | --- | --- |
-| Garrett Barnachez | Collected EIA data, prepared the merged dataset and merge script, calculated ENSO group KPIs, performed the La Niña vs. El Niño difference of means test, fitted the two main regression models, updated visualization formatting, and added EIA documentation and statisitcal findings. |
+| Garrett Barnachez | Collected EIA data, prepared the merged dataset and merge script, calculated ENSO group KPIs, performed the La Niña vs. El Niño difference of means test, fitted the two main regression models, updated visualization formatting, and added EIA documentation and statistical findings. |
 | Yiting Pei | Supplied and documented the NOAA weather data, calculated weather summaries and ENSO comparisons, and created and refined Figure 4. Interpreted the temperature and HDD findings for January natural gas supply planning. |
 | Anh Bui | Organized GitHub, created initial visualizations, developed the excursion analysis, performed model cross-validation and regression diagnostics, improved analytical storytelling, and integrated the final report. |
 
@@ -260,7 +263,7 @@ Before implementing this approach, energy companies should validate the model us
 
 ### Progress
 
-- All three members have contributed their own commits to `Team_2Checkpoint_2.0`.
+- All three members contributed their own commits to the checkpoint branches and `Team_2Final`.
 - Garrett and Yiting uploaded their analysis and documentation before Anh integrated the findings.
 - We coordinated responsibilities through our group conversation to reduce overlapping work.
 - We used separate scripts for weather analysis, regression analysis, and visualization.
@@ -278,7 +281,7 @@ Before submission, we will review the integrated report, check that the chart im
 
 | Location | Contents |
 | --- | --- |
-| Main folder | README.md, the RStudio project, and EIA/NOAA documentation. |
+| Main folder | README.md, its final HTML export, the RStudio project, EIA/NOAA documentation, and archived Checkpoint 2 report files. |
 | `code` | Scripts for merging, weather analysis, regression analysis, and visualization. |
 | `data` | Original EIA and NOAA workbooks, the merged CSV, ENSO KPIs, and regression results. |
 | `images` | Seven chart PNG files. |
@@ -286,7 +289,7 @@ Before submission, we will review the integrated report, check that the chart im
 
 ## How to Run the Analysis
 
-1. Clone or download the repository and select `Team_2Final`.
+1. Clone or download the repository and select `main`. The final working branch is `Team_2Final`.
 2. Open `Group Project ADEC7900.Rproj` from the repository's main folder in RStudio.
 3. Install these packages once if needed:
 
@@ -323,9 +326,21 @@ gas_compare %>%
 
 All inputs needed to rerun the current analysis are included in the repository. Charts save to `images`. Statistical results save to `data` and `outputs`.
 
+### HTML Report
+
+`README.md` is the final Markdown report. [README.html](README.html) is its final HTML export, with all seven charts embedded. After editing the README or regenerating the charts, refresh the HTML from the repository root with Pandoc:
+
+```bash
+pandoc README.md --from=gfm --standalone --embed-resources --toc --metadata pagetitle="Natural Gas Consumption and Winter Weather" --output=README.html
+```
+
+`Checkpoint2_Report.Rmd` and `Checkpoint2_Report.html` are the archived November 23 checkpoint files. To reproduce that historical report, use the `Team_2Checkpoint_2.0` branch. Use `README.md` and `README.html` for the final submission.
+
 ## Video Presentation Outline
 
-The five-minute presentation is structured as follows:
+The final recording must run **5–7 minutes**, and all three members must speak. The outline below targets five minutes. State the presentation format, decision maker, topic, and decision explicitly. Commit the recording to `main` and submit the `main` URL to the separate Canvas recording assignment by December 21, 2026.
+
+The presentation is structured as follows:
 
 - **Minute 1:** Business context, decision maker, and research question.
 - **Minute 2:** Data sources, January coverage, and merging method.
@@ -341,3 +356,17 @@ The final report follows the required sections:
 3. **Data Analytics:** Visualizations, comparisons, and supporting analysis.
 4. **Conclusion:** Findings, limitations, and future work.
 5. **Policy Recommendation:** A recommendation supported by the completed analysis, including benefits and risks.
+
+## References
+
+[1] U.S. Energy Information Administration, “Massachusetts Natural Gas Residential Consumption (Million Cubic Feet).” [Online]. Available: https://www.eia.gov/dnav/ng/hist/n3010ma2m.htm. Accessed: Dec. 13, 2026. Analysis values use the workbook snapshot described in Data Summary.
+
+[2] NOAA National Centers for Environmental Information, “Climate at a Glance: Statewide Time Series.” [Online]. Available: https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/time-series. Source for the temperature and HDD exports documented in the included NOAA workbook.
+
+[3] NOAA Climate Prediction Center, “Relative Oceanic Niño Index (RONI): Historical El Niño / La Niña episodes (1950–Present), ERSSTv6.” [Online]. Available: https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/. Accessed: Dec. 13, 2026.
+
+[4] OpenAI, “ChatGPT,” editorial and reproducibility review, Dec. 13, 2026. [Online]. Available: https://chatgpt.com/.
+
+### Assistance Used in the Final Review
+
+ChatGPT [4] assisted with checking the assignment requirements, debugging existing scripts, formatting references, and regenerating the HTML export. The review checked the calculations against the included data and retained the team's dataset snapshot.

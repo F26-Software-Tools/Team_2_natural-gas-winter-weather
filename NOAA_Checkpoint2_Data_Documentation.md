@@ -49,4 +49,6 @@ HDD is a measure of heating demand related to cold weather. Higher HDD values ge
 
 The existing Checkpoint 1 repository already contains the prepared NOAA `.xlsx` workbook, the EIA workbook, and a merged CSV. Avoid uploading another duplicate workbook unless it changes the analysis. If raw CSVs are added, give them descriptive names and document their purpose. A new NOAA analysis script can use the existing merged CSV and create **new** figures without overwriting Anh’s three Checkpoint 1 charts.
 
-**Limitations:** Only January is represented, with 11 observations. ENSO phases are unevenly represented (4 El Niño, 6 La Niña, 1 Neutral). Any association is descriptive and does not prove causation. The ENSO values and phase labels were not independently re-downloaded during this check.
+**Limitations:** Only January is represented, with 11 observations. ENSO phases are unevenly represented (4 El Niño, 6 La Niña, 1 Neutral). Any association is descriptive and does not prove causation. The ENSO values and phase labels were not independently re-downloaded during the original checkpoint check.
+
+**Final source check, December 13, 2026:** All 11 DJF RONI values in the workbook match the current NOAA ERSSTv6 table at the source URL above. This check verifies the RONI transcription. The original raw temperature and HDD exports remain documented through the included workbook's `Source Values` sheet.
